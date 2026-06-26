@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>金属材料力学性能柔性检测装置 - 设备选型大屏</title>
+    <!-- 引入 Tailwind CSS 进行现代样式重置和排版 -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 引入 Lucide 图标库 -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body { font-family: 'Segoe UI', system-ui, sans-serif; background-color: #f3f4f6; }
+        .fade-in { animation: fadeIn 0.4s ease-in-out; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* 自定义滚动条 */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+    </style>
+</head>
+<body class="h-screen flex flex-col overflow-hidden text-gray-800">
+
+    <!-- 顶部导航栏 -->
+    <header class="bg-blue-900 text-white shadow-md z-10 flex-shrink-0">
+        <div class="px-6 py-4 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <i data-lucide="cpu" class="w-8 h-8 text-blue-300"></i>
+                <h1 class="text-xl font-bold tracking-wide">电工新材料技术实验室 <span class="font-light opacity-80 text-sm ml-2">| 核心设备选型论证</span></h1>
+            </div>
+            <div class="text-sm text-blue-200">
+                国网江苏电科院 2026 项目
+            </div>
+        </div>
+    </header>
+
+    <!-- 主体布局 -->
+    <div class="flex flex-1 overflow-hidden">
+        
+        <!-- 左侧设备菜单 -->
+        <aside class="w-72 bg-white border-r border-gray-200 flex-shrink-0 overflow-y-auto">
+            <div class="p-4 text-xs font-semibold text-gray-400 uppercase tracking-wider">四大核心设备</div>
+            <nav id="menu" class="flex flex-col gap-1 px-3 pb-6">
+                <!-- 菜单项由 JS 渲染 -->
+            </nav>
+        </aside>
+
+        <!-- 右侧内容展示区 -->
+        <main class="flex-1 overflow-y-auto bg-gray-50 p-6 md:p-8 relative" id="main-content">
+            <!-- 内容由 JS 渲染 -->
+        </main>
+    </div>
+
+    <!-- 数据与渲染逻辑 -->
+    <script>
+        // 核心设备数据
+        const devices = [
+            {
+                id: 'utm',
+                icon: 'flask-conical',
+                name: '全自动电子万能试验机',
+                image: 'images/device-utm.png',
+                model: '三思纵横 UTM5305X-QZD',
+                scenario: '场景一：材料拉力监督检验（全流程自动化）',
+                tags: ['300kN 最大试验力', '0.5 级精度', '2500Hz 采样'],
+                heroMetrics: [
+                    { label: 'MTBF (平均无故障时间)', value: '≥10,000', unit: '小时', desc: '支持10万次满载无故障循环', icon: 'shield-check', color: 'text-emerald-600', bg: 'bg-emerald-50' },
+                    { label: '零点漂移率 (24h满载)', value: '< 0.1%', unit: 'F.S.', desc: '温漂系数 < 0.005% F.S./℃', icon: 'activity', color: 'text-blue-600', bg: 'bg-blue-50' },
+                    { label: '维保成本', value: '3000', unit: '元/次', unitNote: '（彻底解决问题，更换零件按成本价另计）', desc: '省内直属网点，充足备件供应', icon: 'wallet', color: 'text-amber-600', bg: 'bg-amber-50' }
+                ],
+                comparison: {
+                    headers: ['对比维度', '三思纵横 UTM5305X (主推)', '美国进口品牌 (MTS等)', '其他国产品牌'],
+                    rows: [
+                        { dim: '系统集成性', selected: '原厂全套集成，统一联调交付，零联调风险。', comp1: '需第三方集成，联调工作量大。', comp2: '部分集成，需协调多方供应商。' },
+                        { dim: '可靠性论证', selected: '测控核心全进口，具备>10万次满负载测试数据，抗造无忧。', comp1: '极高可靠性，但备件采购周期长。', comp2: '缺乏长周期、10万次以上满负荷验证。' },
+                        { dim: '高负荷稳定性', selected: '连续高频拉伸，测力仪准确度等级0.1级，示值重复性误差0.01%，首尾试样数据一致性极佳。', comp1: '业界标杆，但需定期依赖原厂高价校准。', comp2: '高负荷长周期下，零点漂移数据不足。' },
+                        { dim: '售后维护成本', selected: '响应≤24h，3000元/次彻底解决问题，性价比最优。', comp1: '年维保10万+，代理商渠道，周期长。', comp2: '服务响应可接受，但整体稳定性影响产出。' }
+                    ]
+                }
+            },
+            {
+                id: 'robot-arm',
+                icon: 'armchair',
+                name: '固定式工业机器人',
+                image: 'images/device-robot-arm.png',
+                model: '川崎（三思纵横配套） RS013N',
+                scenario: '场景一：配合试验机实现全自动上下料',
+                tags: ['6轴关节', '13kg 负载', '1460mm 工作半径'],
+                heroMetrics: [
+                    { label: '整机设计寿命', value: '≥80,000', unit: '小时', desc: '减速机寿命 >50,000小时', icon: 'clock', color: 'text-emerald-600', bg: 'bg-emerald-50' },
+                    { label: '高频运行精度衰减', value: '< 5%', unit: '', desc: '8000h满载后仍保持 ±0.03mm', icon: 'target', color: 'text-blue-600', bg: 'bg-blue-50' },
+                    { label: '防护等级 (防油防液)', value: 'IP67', unit: '手腕', desc: '无惧试验机液压夹具油污', icon: 'droplet', color: 'text-amber-600', bg: 'bg-amber-50' }
+                ],
+                comparison: {
+                    headers: ['对比维度', '川崎 RS013N (主推)', 'ABB IRB 1200', '国内品牌（艾斯顿等）'],
+                    rows: [
+                        { dim: '作业可靠性', selected: '13kg大负载+1460mm大半径，完美覆盖试验机配套场景。', comp1: '负载7kg，半径不足1米，工作范围较小。', comp2: '参数接近，但缺乏棒材夹取经验。' },
+                        { dim: '精度与稳定性', selected: '高节拍下抓取偏心重物机身不震颤，硬性保持±0.03mm精度。', comp1: '超负载使用会导致长期抓取严重失准。', comp2: '缺乏试验机配套场景长时间连续验证。' },
+                        { dim: '集成风险', selected: '三思试验机原厂配套，协议互通，0集成风险。', comp1: '需第三方开发通讯接口。', comp2: '需第三方开发。' },
+                        { dim: '售后服务', selected: '统一售后服务价格，不扯皮。', comp1:'经销商渠道，售后价格偏高，5000元/次，零件更换另计', comp2: '经销商渠道，3000元/次，零件更换另计' }
+                    ]
+                }
+            },
+            {
+                id: 'humanoid',
+                icon: 'bot',
+                name: '双臂轮式人形机器人',
+                image: 'images/device-humanoid.png',
+                model: '优艾智合 隙锋',
+                scenario: '场景二/三：冲击测试与光谱仪高危/精细操作',
+                tags: ['25个主动自由度', '双臂柔性协作', '全向轮底盘'],
+                heroMetrics: [
+                    { label: '系统级 MTBF', value: '≥30,000', unit: '小时', desc: '通过IEC抗15g冲击震动认证', icon: 'zap', color: 'text-emerald-600', bg: 'bg-emerald-50' },
+                    { label: '力控响应延迟', value: '< 10', unit: 'ms', desc: '微秒级姿态补偿，无颤振', icon: 'zap-off', color: 'text-blue-600', bg: 'bg-blue-50' },
+                    { label: '二次开发拓展性', value: '100%', unit: '开放', desc: 'Python SDK 全链路无缝对接', icon: 'code', color: 'text-indigo-600', bg: 'bg-indigo-50' }
+                ],
+                comparison: {
+                    headers: ['对比维度', '优艾智合 隙锋 (主推)', '宇树 G1-D', '灵御 Teleavatar'],
+                    rows: [
+                        { dim: '工业级可靠性', selected: '英伟Jetson解算芯片，2070 TOPS超强算力实时解析+断电抱闸，抗冲击防静电粉尘，纯正工业级。', comp1: '展示/科研为主，抗恶劣环境电磁认证不足。', comp2: '处于工业原型验证期，长周期部署案例少。' },
+                        { dim: '操作稳定性', selected: '四驱全向底盘极稳，<10ms力控响应，退销/按压等受力操作0颤振。', comp1:'两驱，灵活性欠佳，结构受侧向力时，重心偏移容易颤振。', comp2: '异性底盘，实际应用效不理想，多模块协同受力时的实时补偿延迟较高。' },
+                        { dim: '续航能力', selected: '单次8-1小时，支持2块电池热插拔，充电不停机，保障试验连续流转。', comp1: '不支持热插拔，需停机充电。', comp2: '续航能力较弱，影响批量测试效率。' },
+                        { dim: '售后服务', selected: '深度合作伙伴，提供完善技术支撑，响应速度远高于第三方，并提供3级延保方案，年保费19000元/年', comp1: '售后响应偶尔不及时，延保费用较高：23000元/年，上门服务3000～8000元/次', comp2: '售后响应较慢，延保费用较高：21000元/年，上门服务2500～7000元/次' }
+                    ]
+                }
+            },
+            {
+                id: 'polisher',
+                icon: 'disc',
+                name: '全自动金相试样磨抛机',
+                image: 'images/device-polisher.png',
+                model: '山东中仪 YMPZ-2M',
+                scenario: '场景四：拉伸试样及光谱试样表面制备',
+                tags: ['230mm 双盘', '自动供料', '5-40N 独立加压'],
+                heroMetrics: [
+                    { label: '连续运行支持', value: '7×24', unit: '小时', desc: '全铜电机寿命 ≥50,000h', icon: 'infinity', color: 'text-emerald-600', bg: 'bg-emerald-50' },
+                    { label: '转速波动率 (偏心负载)', value: '≤ 1%', unit: '', desc: '主轴动态偏摆 < 0.01mm', icon: 'waves', color: 'text-blue-600', bg: 'bg-blue-50' },
+                    { label: '耗材维护成本', value: '砂纸等正常耗材费用', desc: '完全兼容低成本国产耗材', icon: 'shopping-cart', color: 'text-amber-600', bg: 'bg-amber-50' }
+                ],
+                comparison: {
+                    headers: ['对比维度', '山东中仪 YMPZ-2M (主推)', 'Struers (丹麦顶配)', '国内设备'],
+                    rows: [
+                        { dim: '抗造与可靠性', selected: '极简机械结构，主轴深度防腐，无惧长期高压水及研磨液冲刷。', comp1: '寿命长达15年，极度可靠，但功能过剩。', comp2: '基础功能尚可，7×24小时连轴转数据缺乏。' },
+                        { dim: '负载稳定性', selected: '承受40N高偏心负载不掉速，偏摆<0.01mm，保障各批次粗糙度一致。', comp1: '业界稳定性天花板，指标极佳。', comp2: '加高压时低速扭矩衰减明显，影响制样质量。' },
+                        { dim: '售后服务', selected: '国产耗材成本极低，设备故障时，厂家建议返厂维修，往返运费约200元/次。', comp1: '绑定昂贵进口耗材，维保10000元起，周期长。', comp2: '可使用国产耗材，上门服务2500元/次' }
+                    ]
+                }
+            }
+        ];
+
+        let activeId = devices[0].id;
+
+        // 渲染左侧菜单
+        function renderMenu() {
+            const menuContainer = document.getElementById('menu');
+            menuContainer.innerHTML = '';
+            
+            devices.forEach(device => {
+                const isActive = device.id === activeId;
+                const btn = document.createElement('button');
+                btn.className = `flex items-center gap-3 w-full p-3 rounded-lg text-left transition-all duration-200 ${isActive ? 'bg-blue-50 text-blue-700 font-semibold ring-1 ring-blue-500/50 shadow-sm' : 'text-gray-600 hover:bg-gray-100'}`;
+                btn.onclick = () => { activeId = device.id; renderMenu(); renderContent(); };
+                
+                btn.innerHTML = `
+                    <div class="${isActive ? 'bg-blue-600 text-white' : 'bg-gray-200 text-gray-500'} p-2 rounded-md shadow-sm">
+                        <i data-lucide="${device.icon}" class="w-5 h-5"></i>
+                    </div>
+                    <div class="truncate">
+                        <div class="text-sm truncate">${device.name}</div>
+                        <div class="${isActive ? 'text-blue-500' : 'text-gray-400'} text-xs truncate font-normal mt-0.5">${device.model.split(' ')[0]}</div>
+                    </div>
+                `;
+                menuContainer.appendChild(btn);
+            });
+            lucide.createIcons();
+        }
+
+        // 渲染右侧内容
+        function renderContent() {
+            const contentContainer = document.getElementById('main-content');
+            const device = devices.find(d => d.id === activeId);
+            
+            let tagsHtml = device.tags.map(tag => `<span class="bg-gray-100 border border-gray-200 text-gray-700 px-3 py-1 rounded-full text-xs font-medium tracking-wide">${tag}</span>`).join('');
+            
+            let metricsHtml = device.heroMetrics.map(metric => `
+                <div class="${metric.bg} border border-white/50 rounded-xl p-5 shadow-sm transition-transform hover:-translate-y-1 duration-300">
+                    <div class="flex items-center gap-2 mb-3">
+                        <i data-lucide="${metric.icon}" class="w-5 h-5 ${metric.color}"></i>
+                        <span class="text-gray-600 font-medium text-sm">${metric.label}</span>
+                    </div>
+                    <div class="mb-2">
+                        <div class="flex items-baseline gap-1">
+                            <span class="text-3xl font-bold ${metric.color}">${metric.value}</span>
+                            <span class="text-gray-500 text-sm font-semibold">${metric.unit}</span>
+                        </div>
+                        ${metric.unitNote ? `<div class="text-gray-500 text-xs font-normal mt-1 leading-relaxed">${metric.unitNote}</div>` : ''}
+                    </div>
+                    <div class="text-xs text-gray-500 bg-white/60 px-2 py-1 rounded-md inline-block border border-gray-100">${metric.desc}</div>
+                </div>
+            `).join('');
+
+            let comparisonRowsHtml = device.comparison.rows.map(row => `
+                <tr class="border-b border-gray-100 last:border-0 hover:bg-gray-50/50">
+                    <td class="py-4 px-4 text-sm font-semibold text-gray-700 whitespace-nowrap bg-gray-50/30">${row.dim}</td>
+                    <td class="py-4 px-4 text-sm font-medium text-blue-900 bg-blue-50/40 relative">
+                        <!-- 高亮标识 -->
+                        <div class="absolute left-0 top-0 bottom-0 w-1 bg-blue-500"></div>
+                        ${row.selected}
+                    </td>
+                    <td class="py-4 px-4 text-sm text-gray-500">${row.comp1}</td>
+                    <td class="py-4 px-4 text-sm text-gray-500">${row.comp2}</td>
+                </tr>
+            `).join('');
+
+            let html = `
+                <div class="fade-in max-w-5xl mx-auto space-y-6 pb-10">
+                    
+                    <!-- 头部说明与图片 -->
+                    <div class="bg-white rounded-2xl p-6 md:p-8 shadow-sm border border-gray-200 flex flex-col md:flex-row gap-8 items-center">
+                        <!-- 文本信息 -->
+                        <div class="flex-1 w-full">
+                            <div class="flex flex-wrap gap-2 mb-4">
+                                ${tagsHtml}
+                            </div>
+                            <h2 class="text-3xl md:text-4xl font-extrabold text-gray-800 mb-2">${device.name}</h2>
+                            <h3 class="text-xl text-blue-600 font-semibold mb-4">${device.model}</h3>
+                            <div class="flex items-start gap-2 text-gray-600 bg-gray-50 p-3 rounded-lg border border-gray-100">
+                                <i data-lucide="map-pin" class="w-5 h-5 text-gray-400 mt-0.5 flex-shrink-0"></i>
+                                <span class="text-sm font-medium leading-relaxed">${device.scenario}</span>
+                            </div>
+                        </div>
+                        
+                        <!-- 设备图片展示区 -->
+                        <div class="w-full md:w-1/2 lg:w-2/5 h-48 md:h-56 rounded-xl overflow-hidden border border-gray-100 shadow-inner bg-white-50 flex-shrink-0 relative group">
+                            <img src="${device.image}" alt="" class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500" onerror="this.src='https://placehold.co/600x400/f1f5f9/475569?text=' + encodeURIComponent('${device.name}')"/>
+                            <div class="absolute inset-0 ring-1 ring-inset ring-black/10 rounded-xl pointer-events-none"></div>
+                            <div class="absolute bottom-2 right-2 bg-white/80 backdrop-blur text-xs px-2 py-1 rounded text-gray-600 font-medium">设备参考图</div>
+                        </div>
+                    </div>
+
+                    <!-- 核心量化指标 -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        ${metricsHtml}
+                    </div>
+
+                    <!-- 竞品对比表 -->
+                    <div class="bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden mt-8">
+                        <div class="bg-gray-50 px-6 py-4 border-b border-gray-200 flex items-center justify-between">
+                            <h4 class="text-lg font-bold text-gray-800 flex items-center gap-2">
+                                <i data-lucide="bar-chart-2" class="w-5 h-5 text-blue-500"></i>
+                                同类产品量化对比论证
+                            </h4>
+                            <span class="text-xs font-semibold px-2 py-1 bg-blue-100 text-blue-700 rounded-md">强对比</span>
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left border-collapse">
+                                <thead>
+                                    <tr class="bg-white text-gray-500 text-xs uppercase tracking-wider border-b border-gray-200">
+                                        <th class="py-3 px-4 font-semibold w-1/5">${device.comparison.headers[0]}</th>
+                                        <th class="py-3 px-4 font-bold text-blue-700 w-2/5 bg-blue-50/40 relative">
+                                            <div class="absolute left-0 top-0 bottom-0 w-1 bg-blue-500"></div>
+                                            <div class="flex items-center gap-1">
+                                                <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+                                                ${device.comparison.headers[1]}
+                                            </div>
+                                        </th>
+                                        <th class="py-3 px-4 font-semibold w-1/5">${device.comparison.headers[2]}</th>
+                                        <th class="py-3 px-4 font-semibold w-1/5">${device.comparison.headers[3]}</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    ${comparisonRowsHtml}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    
+                </div>
+            `;
+            
+            contentContainer.innerHTML = html;
+            lucide.createIcons(); // 重新渲染新插入的图标
+        }
+
+        // 初始化
+        renderMenu();
+        renderContent();
+    </script>
+</body>
+</html>
